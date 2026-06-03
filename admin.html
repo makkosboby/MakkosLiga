@@ -18,21 +18,43 @@
   <meta name="theme-color" content="#c4161c">
 </head>
 
+
 <body class="admin-page">
+  <div id="siteHeaderMount"></div>
 
-  <div class="admin-topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <img src="assets/img/logo4.png" alt="Makkos Liga">
-        <div class="brand-title">Liga Admin</div>
-      </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
 
-      <div class="top-actions">
-        <a class="top-link" href="index.html">Tabella</a>
-        <button class="top-link danger-link" onclick="logout()" type="button">Kijelentkezés</button>
-      </div>
-    </div>
-  </div>
+
+      const replaceAdminWithLogout = () => {
+        const adminLink = [...document.querySelectorAll("a")]
+          .find(a => a.textContent.trim() === "Admin");
+
+        if (!adminLink) return false;
+
+        adminLink.textContent = "Kijelentkezés";
+        adminLink.href = "#";
+
+        adminLink.onclick = async (e) => {
+          e.preventDefault();
+          await logout();
+        };
+
+        return true;
+      };
+
+      let menuTries = 0;
+      const menuTimer = setInterval(() => {
+        menuTries++;
+        if (replaceAdminWithLogout() || menuTries > 30) clearInterval(menuTimer);
+      }, 200);
+
+
+    });
+  </script>
+
+
+  
 
   <div class="wrap">
     <div class="status-row">
@@ -462,5 +484,9 @@
   loadAnnouncement();
 </script>
 
+
+<script src="assets/js/site-header.js" defer></script>
+<script src="assets/js/site-footer.js" defer></script>
+<div id="siteFooterMount"></div>
 </body>
 </html>
